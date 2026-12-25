@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <meta name="description" content="1億枚のウェハーを加工して巨大な半導体工場を作る放置経営ゲーム。">
+  <title>WAFER FACTORY 1億枚計画</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">WF</div>
+        <div>
+          <p class="eyebrow">SEMICONDUCTOR FACTORY SIMULATOR</p>
+          <h1>WAFER FACTORY <span>1億枚計画</span></h1>
+        </div>
+      </div>
+      <div class="status-pill"><span class="status-dot"></span> FACTORY ONLINE</div>
+    </header>
+
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR FACTORY, YOUR EMPIRE</p>
+        <h2>1億枚のウェハーを、<br><span>すべて製品に。</span></h2>
+        <p class="hero-description">小さな一歩から、巨大な半導体工場へ。まずは最初の1枚を加工しよう。</p>
+      </div>
+      <div class="hero-visual" aria-label="ウェハーのイラスト">
+        <div class="wafer-glow"></div>
+        <div class="wafer">
+          <div class="wafer-grid"></div>
+          <div class="wafer-shine"></div>
+        </div>
+        <span class="visual-label">SILICON / 300mm</span>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="工場の状況">
+      <article class="stat-card">
+        <p class="stat-label">未加工ウェハー</p>
+        <p class="stat-value" id="stockCount">100,000,000<span> 枚</span></p>
+        <p class="stat-note">FACTORY STOCK</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">所持金</p>
+        <p class="stat-value money" id="cashCount">¥0</p>
+        <p class="stat-note">AVAILABLE FUNDS</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">累計納品数</p>
+        <p class="stat-value" id="deliveredCount">0<span> 枚</span></p>
+        <p class="stat-note">TOTAL SHIPPED</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">工場レベル</p>
+        <p class="stat-value" id="factoryLevel">LV. 1</p>
+        <p class="stat-note">FACTORY RANK</p>
+      </article>
+    </section>
+
+    <section class="work-area">
+      <article class="panel production-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PRODUCTION LINE 01</p>
+            <h2>製造ライン</h2>
+          </div>
+          <span class="machine-tag"><span class="status-dot"></span> 稼働中</span>
+        </div>
+
+        <div class="machine-card">
+          <div class="machine-icon" aria-hidden="true">
+            <div class="machine-core"></div>
+            <div class="machine-ring"></div>
+          </div>
+          <div class="machine-info">
+            <h3>基本加工装置 <span>× 1</span></h3>
+            <p>シリコンウェハーを加工する最初の装置。</p>
+            <div class="machine-meta"><span>加工時間</span><strong>1枚 / 3秒</strong></div>
+          </div>
+        </div>
+
+        <div class="process-track">
+          <div class="process-step active"><span>01</span><b>取り出し</b></div>
+          <div class="track-line"></div>
+          <div class="process-step"><span>02</span><b>加工</b></div>
+          <div class="track-line"></div>
+          <div class="process-step"><span>03</span><b>納品</b></div>
+        </div>
+
+        <div class="progress-header">
+          <span id="processStatus">装置の準備ができています</span>
+          <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+        <button class="primary-button" id="startButton" type="button">
+          <span class="button-icon">▶</span> ウェハーを取り出して加工する
+        </button>
+        <p class="helper-text" id="helperText">1枚ずつ加工します。完成すると自動で納品されます。</p>
+      </article>
+
+      <aside class="panel inventory-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FACTORY CONTROL</p>
+            <h2>工場管理</h2>
+          </div>
+          <span class="level-chip">STARTER</span>
+        </div>
+
+        <div class="inventory-item">
+          <div class="item-symbol">▦</div>
+          <div class="item-copy"><strong>ウェハー保管庫</strong><span>未加工ウェハーを保管</span></div>
+          <b id="warehouseCount">1億枚</b>
+        </div>
+        <div class="inventory-item">
+          <div class="item-symbol">◉</div>
+          <div class="item-copy"><strong>FOUP</strong><span>搬送容器</span></div>
+          <b>手動</b>
+        </div>
+        <div class="inventory-item">
+          <div class="item-symbol">⚙</div>
+          <div class="item-copy"><strong>加工装置</strong><span>基本加工装置</span></div>
+          <b>1台</b>
+        </div>
+
+        <div class="next-goal">
+          <p class="eyebrow">NEXT MILESTONE</p>
+          <h3>最初の10枚を納品しよう</h3>
+          <div class="goal-progress"><div id="goalFill"></div></div>
+          <p id="goalText">0 / 10 枚 納品済み</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <span>WAFER FACTORY 1億枚計画</span>
+      <span>EARLY BUILD 0.1.0</span>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
